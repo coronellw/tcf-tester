@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useSetAtom } from 'jotai';
+import { useAtom } from 'jotai';
 import { authTokenAtom } from '../store/auth';
 import { api } from '../services/api';
 
@@ -10,8 +10,15 @@ export default function Login() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    const setToken = useSetAtom(authTokenAtom);
+    const [token, setToken] = useAtom(authTokenAtom);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (token) {
+            navigate('/');
+        }
+    }, [token, navigate]);
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();

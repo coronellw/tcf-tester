@@ -52,6 +52,19 @@ export const api = {
         return await response.json();
     },
 
+    getReports: async (token) => {
+        const response = await fetch(`${BASE_URL}/api/reports`, {
+            headers: getHeaders(token)
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to fetch reports');
+        }
+
+        return await response.json();
+    },
+
+
     getSignedUrl: async (token, path) => {
         // path should not start with /
         const cleanPath = path.startsWith('/') ? path.slice(1) : path;

@@ -1,15 +1,17 @@
 import { useState, useEffect } from 'react'
+import { useAtomValue } from 'jotai'
+import { authTokenAtom } from '../store/auth'
+import { api } from '../services/api'
 
 export default function Admin() {
     const [reports, setReports] = useState([])
     const [loading, setLoading] = useState(true)
+    const token = useAtomValue(authTokenAtom)
 
     useEffect(() => {
-        // Since we don't have a dedicated GET endpoint for reports yet, 
-        // we'll need to add one to server.js first.
-        // For now, I'll assume we'll add it.
-        fetch('/api/reports')
-            .then(res => res.json())
+        if (!token) return
+
+        api.getReports(token)
             .then(data => {
                 setReports(data)
                 setLoading(false)
@@ -18,7 +20,8 @@ export default function Admin() {
                 console.error('Error fetching reports:', err)
                 setLoading(false)
             })
-    }, [])
+    }, [token])
+
 
     if (loading) {
         return (
